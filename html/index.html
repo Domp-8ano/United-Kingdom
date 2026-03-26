@@ -1,0 +1,122 @@
+<!-- html/index.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Around the World - Quiz</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="floating-flags">🇬🇧</div>
+        <div class="floating-flags">🇮🇪</div>
+        <div class="floating-flags">🏴󠁧󠁢󠁳󠁣󠁴󠁿</div>
+        <div class="floating-flags">🏴󠁧󠁢󠁷󠁬󠁳󠁿</div>
+        <div class="floating-flags">🇬🇧</div>
+        <div class="floating-flags">🇮🇪</div>
+    </div>
+
+    <!-- Tela Inicial -->
+    <div id="start-screen" class="screen active">
+        <div class="container">
+            <div class="logo">
+                <span class="globe">🌍</span>
+                <h1>English Around<br>the World</h1>
+                <p class="subtitle">UK & Ireland Edition</p>
+            </div>
+            
+            <div class="welcome-card">
+                <h2>Bem-vindo ao Quiz!</h2>
+                <p>Teste seus conhecimentos sobre os países de língua inglesa do Reino Unido e Irlanda.</p>
+                
+                <div class="input-group">
+                    <label for="player-name">Digite seu nome:</label>
+                    <input type="text" id="player-name" placeholder="Seu nome aqui..." maxlength="20">
+                </div>
+                
+                <button id="start-btn" class="btn-primary">
+                    <span>Começar Quiz</span>
+                    <span class="arrow">→</span>
+                </button>
+                
+                <p class="error-msg" id="name-error">Por favor, digite seu nome!</p>
+            </div>
+            
+            <button id="view-ranking-btn" class="btn-secondary">Ver Ranking</button>
+        </div>
+    </div>
+
+    <!-- Tela do Quiz -->
+    <div id="quiz-screen" class="screen">
+        <div class="quiz-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            
+            <div class="quiz-header">
+                <span class="question-counter" id="question-counter">1/18</span>
+                <span class="score-display">Pontos: <span id="current-score">0</span></span>
+            </div>
+            
+            <div class="question-card" id="question-card">
+                <div class="flag-icon" id="flag-icon">🇬🇧</div>
+                <h2 id="question-text" class="question-text">Carregando...</h2>
+                <div class="options-grid" id="options-container">
+                    <!-- Opções serão inseridas via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Resultados -->
+    <div id="result-screen" class="screen">
+        <div class="container">
+            <div class="result-card">
+                <div class="trophy">🏆</div>
+                <h2>Quiz Finalizado!</h2>
+                <p class="final-message" id="final-message">Parabéns!</p>
+                
+                <div class="score-circle">
+                    <span class="final-score" id="final-score">0</span>
+                    <span class="total">/18</span>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-label">Acertos</span>
+                        <span class="stat-value correct" id="correct-answers">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Erros</span>
+                        <span class="stat-value wrong" id="wrong-answers">0</span>
+                    </div>
+                </div>
+                
+                <button id="save-score-btn" class="btn-primary">Salvar Pontuação</button>
+                <button id="play-again-btn" class="btn-secondary">Jogar Novamente</button>
+                <button id="view-ranking-result-btn" class="btn-secondary">Ver Ranking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Ranking -->
+    <div id="ranking-screen" class="screen">
+        <div class="container">
+            <div class="ranking-card">
+                <h2>🏆 Ranking Global 🏆</h2>
+                <p class="ranking-subtitle">Melhores jogadores de todos os tempos</p>
+                
+                <div class="ranking-list" id="ranking-list">
+                    <!-- Ranking será inserido via JS -->
+                </div>
+                
+                <button id="back-btn" class="btn-primary">Voltar ao Início</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/quiz.js"></script>
+</body>
+</html>
